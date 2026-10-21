@@ -1,0 +1,28 @@
+:root {
+    color-scheme: light dark;
+    font: 14px system-ui, sans-serif;
+}
+body {
+    width: 280px;
+    margin: 0;
+    background: Canvas;
+    color: CanvasText;
+}
+main { padding: 24px; text-align: center; }
+h1 { margin: 0 0 24px; font-size: 1.2rem; }
+.toggle { display: grid; justify-items: center; gap: 16px; font-weight: 600; cursor: pointer; position: relative; }
+.toggle input { position: absolute; bottom: 0; width: 100px; height: 54px; margin: 0; opacity: 0; }
+.track { box-sizing: border-box; width: 100px; height: 54px; padding: 5px; border: 2px solid #777; border-radius: 30px; background: #777; }
+.track::after { content: ''; display: block; width: 40px; height: 40px; border-radius: 50%; background: white; }
+input:checked + .track { background: #006699; border-color: #006699; }
+input:checked + .track::after { transform: translateX(46px); }
+input:focus-visible + .track { outline: 3px solid Highlight; outline-offset: 4px; }
+input:disabled + .track { opacity: .5; cursor: wait; }
+#status { min-height: 40px; margin: 16px 0; line-height: 1.4; }
+button { font: inherit; padding: 8px 18px; border: 1px solid #888; border-radius: 6px; cursor: pointer; background: Canvas; color: CanvasText; }
+button:focus-visible { outline: 3px solid Highlight; outline-offset: 3px; }
+@media (forced-colors: active) {
+    .track::after { background: ButtonText; }
+    input:checked + .track { border-color: Highlight; }
+    input:checked + .track::after { background: Highlight; }
+}

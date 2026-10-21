@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TUWien Autologin</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <main>
+        <h1>TUWien Autologin</h1>
+        <label class="toggle">
+            <span>Automatic login</span>
+            <input id="enabled" type="checkbox" role="switch" disabled>
+            <span class="track" aria-hidden="true"></span>
+        </label>
+        <p id="status" role="status" aria-live="polite">Loading…</p>
+        <button id="settings" type="button">Settings</button>
+    </main>
+    <script src="compat.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

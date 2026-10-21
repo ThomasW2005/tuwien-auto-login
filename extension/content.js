@@ -69,6 +69,6 @@
     if (event.persisted) completed = new WeakMap();
     schedule();
   });
-  setInterval(scan, 2000);
+  setInterval(scan, 1000);
   scan();
 })();

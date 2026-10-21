@@ -1,6 +1,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 let storedTotp = null;
+let loadedEnabled = false;
 const manifest = browser.runtime.getManifest();
 const loginOrigins = manifest.host_permissions;
 $('version').textContent = 'Version ' + manifest.version;
@@ -20,9 +21,16 @@ $('grantSiteAccess').addEventListener('click', async () => {
 });
 browser.permissions.onAdded.addListener(() => { updateSiteAccess().catch(() => {}); });
 browser.permissions.onRemoved.addListener(() => { updateSiteAccess().catch(() => {}); });
+browser.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'local' || !changes.settings) return;
+  const enabled = changes.settings.newValue?.enabled ?? false;
+  if ($('enabled').checked === loadedEnabled) $('enabled').checked = enabled;
+  loadedEnabled = enabled;
+});
 async function load() {
   const {settings = {}} = await browser.storage.local.get('settings');
-  $('enabled').checked = settings.enabled ?? false;
+  loadedEnabled = settings.enabled ?? false;
+  $('enabled').checked = loadedEnabled;
   $('username').value = settings.username || '';
   $('password').value = settings.password || '';
   storedTotp = settings.totp || null;
@@ -43,7 +51,8 @@ $('settings').addEventListener('submit', async event => {
       selectors[key] = $(key + 'Selector').value.trim();
       if (selectors[key]) document.querySelector(selectors[key]);
     }
-    await browser.storage.local.set({settings: {enabled: $('enabled').checked, username: $('username').value.trim(), password: $('password').value, totp, selectors}, attempts: {}});
+    const {settings = {}} = await browser.storage.local.get('settings');
+    await browser.storage.local.set({settings: {enabled: $('enabled').checked !== loadedEnabled ? $('enabled').checked : settings.enabled ?? false, username: $('username').value.trim(), password: $('password').value, totp, selectors}, attempts: {}});
     await load();
     $('status').textContent = await browser.permissions.contains({origins: loginOrigins}) ? 'Saved. Automatic login will run on matching open pages.' : 'Saved. Allow TU Wien website access above, then refresh your login tab.';
   } catch (error) { $('status').textContent = 'Could not save: ' + error.message; }
