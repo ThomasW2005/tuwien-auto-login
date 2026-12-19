@@ -6,6 +6,8 @@ Diese Texte beschreiben die aktuelle Implementierung. Bei Änderungen der Datenv
 
 TUWien Autologin erleichtert die Anmeldung bei TU-Wien-Diensten, indem die Erweiterung passende Anmeldeformulare mit vom Nutzer gespeicherten Zugangsdaten ausfüllt und auf Wunsch automatisch absendet. Optional erzeugt sie lokal zeitbasierte Einmalcodes (TOTP) aus einem vom Nutzer hinterlegten Einrichtungsschlüssel und trägt diese in die MFA-Formulare ein. Die Funktion ist auf HTTPS-Seiten unter tuwien.ac.at und tuwien.at einschließlich ihrer Subdomains beschränkt.
 
+Bei aktivierter automatischer Anmeldung öffnet die Erweiterung auch die Anmeldelinks auf TISS und TUWEL. Ein geöffneter, angemeldeter TUWEL-Tab sendet ungefähr alle 15 Minuten eine HEAD-Anfrage an `/my/` mit der bestehenden Sitzung, um einen Ablauf durch Inaktivität zu verhindern. Deaktivieren der automatischen Anmeldung beendet auch diese Sitzungsverlängerung.
+
 ## Begründung für storage
 
 Die Berechtigung storage wird benötigt, um den vom Nutzer eingegebenen Benutzernamen bzw. die E-Mail-Adresse, das Passwort, den optionalen TOTP-Einrichtungsschlüssel und die Konfiguration lokal im Browserprofil zu speichern. Dadurch funktioniert die eingerichtete Anmeldung auch nach Browserneustarts. Außerdem werden technische Daten zur Begrenzung wiederholter Anmeldeversuche und zur Vermeidung mehrfacher automatischer Verwendung desselben TOTP-Codes lokal gespeichert. Die Erweiterung nutzt storage.local, keine Gerätesynchronisierung. Nutzer können die gespeicherten Daten auf der Einstellungsseite löschen.

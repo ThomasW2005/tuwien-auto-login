@@ -34,8 +34,7 @@ async function load() {
   $('username').value = settings.username || '';
   $('password').value = settings.password || '';
   storedTotp = settings.totp || null;
-  $('secret').value = '';
-  $('secret').placeholder = storedTotp ? 'Secret saved. Leave blank to keep it.' : 'Paste a new setup secret here';
+  $('secret').value = storedTotp?.secret ?? '';
   $('removeSecret').checked = false;
   for (const key of ['username', 'password', 'otp', 'submit']) $(key + 'Selector').value = settings.selectors?.[key] || '';
   await updateSiteAccess();
@@ -43,8 +42,10 @@ async function load() {
 $('settings').addEventListener('submit', async event => {
   event.preventDefault();
   try {
-    if ($('removeSecret').checked && $('secret').value.trim()) throw new Error('Enter a replacement secret or select removal, not both.');
-    const totp = $('secret').value.trim() ? TULogin.parseSecret($('secret').value) : $('removeSecret').checked ? null : storedTotp;
+    const input = $('secret').value.trim();
+    const replacing = input !== '' && input !== storedTotp?.secret;
+    if ($('removeSecret').checked && replacing) throw new Error('Enter a replacement secret or select removal, not both.');
+    const totp = replacing ? TULogin.parseSecret(input) : $('removeSecret').checked ? null : storedTotp;
     if (totp) await TULogin.totp(totp);
     const selectors = {};
     for (const key of ['username', 'password', 'otp', 'submit']) {

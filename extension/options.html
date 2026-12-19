@@ -22,9 +22,9 @@
             <label>Authenticator setup secret or otpauth:// URI<textarea id="secret" rows="3" autocomplete="off"
                     autocapitalize="off" spellcheck="false" aria-describedby="secretHint"
                     placeholder="Paste a new setup secret here"></textarea></label>
-            <p id="secretHint" class="hint">A saved secret stays hidden. Leave this field blank to keep it; replacement
-                secrets are visible while you enter them. Use the Base32 secret from your authenticator setup, not a
-                six-digit code. Your device clock must be accurate.</p>
+            <p id="secretHint" class="hint">Anyone who can open these settings can copy the saved secret.
+                To replace it, enter a new setup secret or URI and save. Leaving it blank keeps the saved secret.
+                Use the Base32 setup secret, not a six-digit code. Your device clock must be accurate.</p>
             <label class="check"><input id="removeSecret" type="checkbox"> Remove saved authenticator secret
                 (password-only login)</label>
             <details>

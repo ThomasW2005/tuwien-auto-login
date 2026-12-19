@@ -24,12 +24,12 @@ function worker(data = {}) {
   })};
 }
 const settings = () => ({enabled: true, username: 'test-user', password: 'test-password', totp: {secret: 'GEZDGNBVGY3TQOJQ', algorithm: 'SHA-1', digits: 6, period: 30}});
-test('Chrome worker loads scripts, handles credentials and opens full-tab settings', async () => {
+test('Chrome worker loads scripts and handles credentials', async () => {
   const w = worker({settings: settings()});
   const result = await w.request('credentials');
   assert.equal(result.username, 'test-user'); assert.equal(result.password, 'test-password');
   assert.equal(w.listener({type: 'unrelated'}, {}, () => {}), false);
-  await w.click(); assert.equal(w.data.opened, true);
+  assert.equal(w.click, undefined);
 });
 test('Chrome worker restart preserves TOTP reservations across login flows', async () => {
   const data = {settings: settings()};
@@ -52,33 +52,42 @@ test('Chrome adapter replies safely to a rejected handler', async () => {
   assert.match(reply.error, /Unable to prepare login/);
 });
 async function options({hasAccess = true, requestAllowed = true} = {}) {
-  let containsAccess = hasAccess, requestedOrigins;
+  let containsAccess = hasAccess, requestedOrigins, storageChanged;
   const data = {settings: settings()};
   const elements = {};
   const get = id => elements[id] ||= {value: '', checked: false, placeholder: '', textContent: '', listeners: {}, addEventListener(name, fn) { this.listeners[name] = fn; }};
   const ctx = vm.createContext({URL, Uint8Array, DataView, crypto: webcrypto,
     document: {getElementById: get, querySelector() {}},
-    browser: {runtime: {getManifest: () => JSON.parse(source('manifest.json'))}, permissions: {async contains() { return containsAccess; }, async request({origins}) { requestedOrigins = origins; containsAccess = requestAllowed; return requestAllowed; }, onAdded: {addListener() {}}, onRemoved: {addListener() {}}}, storage: {local: {async get() { return structuredClone(data); }, async set(values) { Object.assign(data, structuredClone(values)); }, async clear() { for (const key in data) delete data[key]; }, async remove(key) { delete data[key]; }}}}
+    browser: {runtime: {getManifest: () => JSON.parse(source('manifest.json'))}, permissions: {async contains() { return containsAccess; }, async request({origins}) { requestedOrigins = origins; containsAccess = requestAllowed; return requestAllowed; }, onAdded: {addListener() {}}, onRemoved: {addListener() {}}}, storage: {onChanged: {addListener(fn) { storageChanged = fn; }}, local: {async get() { return structuredClone(data); }, async set(values) { Object.assign(data, structuredClone(values)); }, async clear() { for (const key in data) delete data[key]; }, async remove(key) { delete data[key]; }}}}
   });
   vm.runInContext(source('core.js'), ctx);
   vm.runInContext(source('options.js'), ctx);
   await new Promise(resolve => setImmediate(resolve));
-  return {data, get, requested: () => requestedOrigins, grant: () => get('grantSiteAccess').listeners.click(), save: () => get('settings').listeners.submit({preventDefault() {}})};
+  return {data, get, storageChanged: (...args) => storageChanged(...args), requested: () => requestedOrigins, grant: () => get('grantSiteAccess').listeners.click(), save: () => get('settings').listeners.submit({preventDefault() {}})};
 }
-test('saved MFA secret is not populated into settings and blank saves preserve it', async () => {
+test('saved MFA secret is visible in settings and blank saves preserve it', async () => {
   const o = await options();
-  assert.equal(o.get('secret').value, '');
-  assert.match(o.get('secret').placeholder, /Secret saved/);
+  assert.equal(o.get('secret').value, settings().totp.secret);
+  o.get('secret').value = '';
   o.get('username').value = 'new-user';
   await o.save();
   assert.equal(o.data.settings.username, 'new-user');
   assert.equal(o.data.settings.totp.secret, settings().totp.secret);
 });
-test('replacement secret is saved and cleared from the settings field', async () => {
+test('saving an unchanged key preserves custom TOTP parameters', async () => {
+  const o = await options();
+  o.get('secret').value = 'otpauth://totp/test?secret=JBSWY3DPEHPK3PXP&digits=8&period=60';
+  await o.save();
+  assert.equal(o.get('secret').value, 'JBSWY3DPEHPK3PXP');
+  await o.save();
+  assert.equal(o.data.settings.totp.digits, 8);
+  assert.equal(o.data.settings.totp.period, 60);
+});
+test('replacement secret is saved and displayed in the settings field', async () => {
   const o = await options(); o.get('secret').value = 'JBSWY3DPEHPK3PXP';
   await o.save();
   assert.equal(o.data.settings.totp.secret, 'JBSWY3DPEHPK3PXP');
-  assert.equal(o.get('secret').value, '');
+  assert.equal(o.get('secret').value, 'JBSWY3DPEHPK3PXP');
 });
 test('explicit removal enables password-only login', async () => {
   const o = await options(); o.get('removeSecret').checked = true;
@@ -110,7 +119,7 @@ test('Firefox and Chrome packages have appropriate manifests and complete assets
   assert.deepEqual(chrome.host_permissions, firefox.content_scripts[0].matches);
   assert.deepEqual(chrome.permissions, ['storage']); assert.ok(chrome.action);
   assert.equal(chrome.content_scripts[0].js[0], 'compat.js');
-  for (const file of [...chrome.content_scripts[0].js, chrome.background.service_worker, chrome.options_ui.page, 'options.js', 'compat.js', 'core.js', 'background.js']) {
+  for (const file of [...chrome.content_scripts[0].js, chrome.background.service_worker, chrome.options_ui.page, chrome.action.default_popup, 'popup.js', 'popup.css', 'options.js', 'compat.js', 'core.js', 'background.js']) {
     assert.ok(fs.existsSync('dist/chrome/' + file), file);
   }
 });
@@ -161,5 +170,79 @@ test('Firefox V3 event page runs the shared scripts without service-worker globa
   assert.equal(reply.username, 'test-user'); assert.equal(reply.password, 'test-password');
   assert.match(reply.code, /^\d{6}$/);
   assert.equal(reply.autoSubmit, true);
-  await click(); assert.equal(data.opened, true);
+  assert.equal(click, undefined);
+});
+
+test('saving an open settings page preserves the current popup toggle state', async () => {
+  const o = await options();
+  o.data.settings.enabled = false;
+  await o.save();
+  assert.equal(o.data.settings.enabled, false);
+  assert.match(source('options.html'), /id="enabled"/);
+});
+async function popup(initial, failSave = false) {
+  const data = initial ? {settings: structuredClone(initial)} : {};
+  const elements = {};
+  let changed, opened = false, closed = false;
+  const get = id => elements[id] ||= {checked: false, disabled: true, textContent: '', listeners: {}, addEventListener(event, fn) { this.listeners[event] = fn; }};
+  const ctx = vm.createContext({
+    document: {getElementById: get},
+    window: {close() { closed = true; }},
+    browser: {
+      runtime: {async openOptionsPage() { opened = true; }},
+      storage: {
+        onChanged: {addListener(fn) { changed = fn; }},
+        local: {
+          async get() { return structuredClone(data); },
+          async set(values) { if (failSave) throw new Error('storage unavailable'); Object.assign(data, structuredClone(values)); }
+        }
+      }
+    }
+  });
+  vm.runInContext(source('popup.js'), ctx);
+  await new Promise(resolve => setImmediate(resolve));
+  return {data, get, changed: (...args) => changed(...args), opened: () => opened, closed: () => closed,
+    async toggle(value) { get('enabled').checked = value; await get('enabled').listeners.change(); }};
+}
+test('popup defaults off, saves immediately and preserves all configuration', async () => {
+  const fresh = await popup();
+  assert.equal(fresh.get('enabled').checked, false);
+  assert.equal(fresh.get('enabled').disabled, false);
+  await fresh.toggle(true);
+  assert.equal(fresh.data.settings.enabled, true);
+  const initial = {...settings(), selectors: {username: '#user'}};
+  const p = await popup(initial);
+  assert.equal(p.get('enabled').checked, true);
+  await p.toggle(false);
+  assert.deepEqual(p.data.settings, {...initial, enabled: false});
+  await p.toggle(true);
+  assert.deepEqual(p.data.settings, initial);
+  p.changed({settings: {}}, 'local');
+  assert.equal(p.get('enabled').checked, false);
+  await p.get('settings').listeners.click();
+  assert.equal(p.opened(), true);
+  assert.equal(p.closed(), true);
+});
+test('popup restores switch state when storage fails', async () => {
+  const p = await popup(settings(), true);
+  await p.toggle(false);
+  assert.equal(p.get('enabled').checked, true);
+  assert.equal(p.get('enabled').disabled, false);
+  assert.match(p.get('status').textContent, /Could not save/);
+  assert.equal(p.data.settings.enabled, true);
+});
+
+test('detailed settings checkbox saves and follows popup changes without clearing other fields', async () => {
+  const o = await options();
+  assert.equal(o.get('enabled').checked, true);
+  o.get('enabled').checked = false;
+  await o.save();
+  assert.equal(o.data.settings.enabled, false);
+  o.get('username').value = 'unsaved-user';
+  o.data.settings.enabled = true;
+  o.storageChanged({settings: {newValue: o.data.settings}}, 'local');
+  assert.equal(o.get('enabled').checked, true);
+  assert.equal(o.get('username').value, 'unsaved-user');
+  await o.save();
+  assert.equal(o.data.settings.enabled, true);
 });

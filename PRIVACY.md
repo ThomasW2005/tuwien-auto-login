@@ -1,6 +1,6 @@
 # Datenschutzerklärung für TUWien Autologin
 
-Stand: 13. Oktober 2026
+Stand: 6. November 2026
 
 TUWien Autologin füllt Anmeldeformulare der TU Wien aus und kann diese automatisch absenden. Optional erzeugt die Erweiterung zeitbasierte Einmalcodes (TOTP) aus einem vom Nutzer eingegebenen Einrichtungsschlüssel. Diese Erklärung gilt für die Firefox- und Chrome-Version.
 
@@ -23,6 +23,8 @@ Einmalcodes werden lokal erzeugt. Der TOTP-Einrichtungsschlüssel wird nicht in 
 ## Übermittlung und Empfänger
 
 Die Erweiterung trägt Benutzername, Passwort und gegebenenfalls einen erzeugten Einmalcode in passende Anmeldeformulare auf erlaubten TU-Wien-Seiten ein. Bei aktivierter automatischer Anmeldung sendet sie diese Formulare über HTTPS an erlaubte TU-Wien-Ziele ab. Die weitere Verarbeitung durch TU Wien unterliegt deren eigenen Datenschutzbestimmungen.
+
+Bei aktivierter automatischer Anmeldung öffnet die Erweiterung auch die Anmeldelinks auf TISS und TUWEL. Solange ein angemeldeter TUWEL-Tab geöffnet ist, ruft sie etwa alle 15 Minuten per HEAD-Anfrage die TUWEL-Seite `/my/` mit der bestehenden Sitzung auf, um deren Ablauf durch Inaktivität zu verhindern. Browser-Ruhezustände und serverseitige Sitzungsgrenzen können die Verlängerung verhindern. Zum dauerhaften Abmelden sollte die automatische Anmeldung vorher deaktiviert werden.
 
 Die Erweiterung sendet keine Zugangsdaten, TOTP-Schlüssel, Seiteninhalte oder technischen Anmeldedaten an den Entwickler, Werbeanbieter oder Analysedienste. Nutzerdaten werden weder verkauft noch für Werbung, Bonitätsbewertungen oder Darlehensentscheidungen verwendet. Der Entwickler hat über die Erweiterung keinen Zugriff auf die lokal gespeicherten Daten.
 

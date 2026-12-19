@@ -21,6 +21,7 @@
     try {
       const {settings} = await browser.storage.local.get('settings');
       if (!settings?.enabled) return;
+      if (await globalThis.TUServices?.step()) return;
       for (const form of document.forms) {
         if (!TULogin.allowed(form.action || location.href) || form.method.toLowerCase() !== 'post') continue;
         // Never automate password changes, signup or authenticator enrollment.
@@ -41,7 +42,7 @@
         const submit = selectors.submit ? form.querySelector(selectors.submit) : Array.from(form.querySelectorAll('button, input[type="submit"]')).find(el => visible(el) && (el.type === 'submit') && !/cancel|abbrechen|back|zurück/.test(identity(el) + ' ' + el.textContent.toLowerCase()));
         if (submit && (submit.disabled || (submit.formAction && !TULogin.allowed(submit.formAction)) || (submit.hasAttribute('formmethod') && submit.formMethod.toLowerCase() !== 'post'))) continue;
         const reply = await browser.runtime.sendMessage({type: 'login', stage, action: submit?.hasAttribute('formaction') ? submit.formAction : form.action || location.href});
-        if (reply?.wait) { setTimeout(scan, reply.wait); return; }
+        if (reply?.wait) { globalThis.TUServices?.status('Waiting for a fresh authenticator code…'); setTimeout(scan, reply.wait); return; }
         if (!reply || reply.error) continue;
         if (reply.validUntil && reply.validUntil - Date.now() <= 5000) { setTimeout(scan, Math.max(200, reply.validUntil - Date.now() + 200)); return; }
         if (!TULogin.allowed(location.href)) return;
@@ -51,9 +52,10 @@
         if (reply.autoSubmit !== false && form.checkValidity()) {
           if (reply.validUntil && reply.validUntil - Date.now() <= 5000) { completed.delete(form); schedule(); return; }
           state.submitted = true;
+          globalThis.TUServices?.status('Signing in…');
           if (submit) submit.click();
           else form.requestSubmit();
-        }
+        } else globalThis.TUServices?.status('Login filled — review and submit.');
         return;
       }
     } catch { /* Invalid selectors or navigation: leave the page usable. */ }

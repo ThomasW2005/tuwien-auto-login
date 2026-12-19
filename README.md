@@ -12,21 +12,23 @@ Automatically fills and submits TU Wien login forms, including authenticator cod
 
 ## Set up after installing
 
-1. Open **TU Wien Autologin** from your browser's extensions menu.
+1. Open **TUWien Autologin** from your browser's extensions menu and click **Settings**.
 2. Enter your TU Wien username/email and password.
 3. Paste your authenticator's **setup secret** or `otpauth://totp/...` URI. This is the secret from your MFA setup QR code, not the changing six-digit code. Leave it empty for password-only login.
 4. If shown, click **Allow access to TU Wien websites** and approve.
-5. Enable **automatic login**, click **Save settings**.
+5. Click **Save settings**, then open the extension popup and turn on **Automatic login** using the large toggle. Visit your usual TU Wien service, such as TISS.
+
+Use the popup toggle to enable or disable automatic login instantly. Your saved configuration is kept.
 
 Configure each browser/device separately. Settings are not synced. Leave custom selectors empty unless automatic detection fails. Keep your device clock synchronized.
 
-A blank secret field preserves a previously saved secret. To remove it, select **Remove saved authenticator secret** and save. Push approval, SMS, CAPTCHA, passkeys and hardware security keys cannot be automated.
+Settings displays the saved MFA setup secret so you can copy or replace it. Anyone with access to Settings can read it. A blank secret field preserves a previously saved secret. To remove it, select **Remove saved authenticator secret** and save. Push approval, SMS, CAPTCHA, passkeys and hardware security keys cannot be automated.
 
 ## ToDo / future improvements
 
 - [ ] Support for Active Directory login
 - [ ] Custom White/blacklist for sites
-- [ ] Convert Config website to Popup under Extension, add Quick Disable switch
+- [x] Add an extension popup with a quick enable/disable switch
 
 ## Credential storage and behavior
 
@@ -41,7 +43,17 @@ Credentials and the authenticator secret are saved in `browser.storage.local` in
 - Required consent fields and other browser form validation are respected.
 - Disable automatic login before logging out if you want to stay logged out. Use **Delete credentials** to clear the stored configuration.
 
+## Service login and session refresh
+
+With automatic login enabled, the extension follows the TISS login link and the **TU Wien Login** link on TUWEL. Temporary TISS loading pages are skipped until the page is ready. A small status message shows when login is being submitted, waiting for a fresh authenticator code, or needs manual submission.
+
+An open, signed-in TUWEL tab refreshes its session with a HEAD request to `/my/` approximately every 15 minutes. This can prevent idle expiry; it cannot guarantee permanent login if the browser suspends the tab, the tab closes, or TUWEL expires the session server-side. Refreshes do not follow redirects into SSO. Turn off **Automatic login** in the popup before logging out to stay signed out; this also disables session refresh. No additional permissions are needed.
+
+The service integration is inspired by the [FSINF userscript](https://github.com/fsinf/userscripts/blob/master/tuwien-autologin.user.js); credential handling, MFA timing and retry limits remain shared with the existing extension.
+
 ## Development and releases
+
+Current release: **1.1.9**. See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Edit `extension/`; generated files in `dist/` are replaced by the build. Both browser packages share the same Manifest V3 manifest and code. Firefox uses background scripts; Chrome uses the service worker.
 
@@ -49,17 +61,18 @@ Edit `extension/`; generated files in `dist/` are replaced by the build. Both br
 python3 scripts/build.py
 node tests/extension.test.cjs
 node tests/chrome-options.test.cjs
+node tests/services.test.cjs
 ```
 
 For temporary Firefox development, open `about:debugging#/runtime/this-firefox`, select **Load Temporary Add-on**, and choose `extension/manifest.json`. This installation ends when Firefox restarts. For Chrome development, load `dist/chrome` as an unpacked extension.
 
 To publish a new release:
 
-1. Increase the version in `extension/manifest.json` and build. Keep the add-on ID stable across releases and leave `browser_specific_settings.gecko.update_url` absent for AMO distribution.
+1. Increase the version in `extension/manifest.json`, update `CHANGELOG.md` and the current release above, and build. Keep the add-on ID stable across releases and leave `browser_specific_settings.gecko.update_url` absent for AMO distribution.
 2. Run the tests above and `web-ext lint --source-dir extension`.
 3. Upload `dist/tuwien-auto-login-VERSION-firefox.xpi` to [Mozilla's Developer Hub](https://addons.mozilla.org/developers/) for **public distribution on AMO**. For subsequent releases, upload to the same add-on entry. The generated XPI is unsigned; AMO handles review, signing, hosting, and updates.
 4. For the initial listing, complete the description, permissions explanation, privacy disclosures, and desktop/Android compatibility settings. Add the published listing URL to the Firefox installation instructions above.
-5. Create GitHub release `vVERSION` and upload `dist/tuwien-auto-login-VERSION-chrome.zip` for Chrome users. An optional Firefox release asset must be the signed XPI downloaded from AMO, not the unsigned build output.
+5. Upload the Chrome ZIP to the existing Chrome Web Store listing. Create GitHub release `vVERSION`, use the corresponding changelog entry as release notes, and upload `dist/tuwien-auto-login-VERSION-chrome.zip` for Chrome users. An optional Firefox release asset must be the signed XPI downloaded from AMO, not the unsigned build output.
 6. Verify installation on desktop Firefox and Firefox for Android, and test an update from an older signed version with the same ID using **Check for Updates**.
 
 AMO distribution does not require a GitHub Pages site or a custom update manifest. However, existing self-distributed installations with a custom update URL continue checking that URL. To migrate those users automatically, preserve their original add-on ID and publish a final higher-version signed update through the old endpoint that removes `update_url`; later listed updates with that ID can come from AMO. Keep the old endpoint and migration download available for users who have not yet updated. The current ID change instead requires manual migration as described above. See [Mozilla's self-distribution update behavior](https://extensionworkshop.com/documentation/publish/self-distribution/).
