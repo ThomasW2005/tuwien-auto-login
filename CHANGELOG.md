@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 — 2026-12-19
+
+- Automatically open the standard login link in both the redesigned and classic TISS layouts. Skip guest login links.
+
 ## 1.1.9 — 2026-12-19
 
 - Show the saved MFA setup secret in Settings so users can copy or replace it. Saving an unchanged secret preserves custom TOTP parameters.

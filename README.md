@@ -53,7 +53,7 @@ The service integration is inspired by the [FSINF userscript](https://github.com
 
 ## Development and releases
 
-Current release: **1.1.9**. See [CHANGELOG.md](CHANGELOG.md) for release notes.
+Current release: **1.2.0**. See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Edit `extension/`; generated files in `dist/` are replaced by the build. Both browser packages share the same Manifest V3 manifest and code. Firefox uses background scripts; Chrome uses the service worker.
 

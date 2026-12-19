@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<!-- saved from url=(0026)https://tiss.tuwien.ac.at/ -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style type="text/css">.turbo-progress-bar {
+  position: fixed;
+  display: block;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: #0076ff;
+  z-index: 2147483647;
+  transition:
+    width 300ms ease-out,
+    opacity 150ms 150ms ease-in;
+  transform: translate3d(0, 0, 0);
+}
+</style>
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>TISS - Startseite | TU Wien</title>
+
+  <!-- Global frame styles -->
+<link href="./TISS - Startseite _ TU Wien_files/frame.css" rel="stylesheet" type="text/css" media="all">
+<link href="./TISS - Startseite _ TU Wien_files/view-transition.css" rel="stylesheet" type="text/css" media="all">
+
+<!-- Global content styles -->
+<link href="./TISS - Startseite _ TU Wien_files/primefaces.css" rel="stylesheet" type="text/css" media="screen">
+<link href="./TISS - Startseite _ TU Wien_files/reset.css" rel="stylesheet" type="text/css" media="screen">
+<link href="./TISS - Startseite _ TU Wien_files/basic.css" rel="stylesheet" type="text/css" media="screen">
+<link href="./TISS - Startseite _ TU Wien_files/content.css" rel="stylesheet" type="text/css" media="screen">
+<link href="./TISS - Startseite _ TU Wien_files/widgets.css" rel="stylesheet" type="text/css" media="screen">
+<link href="./TISS - Startseite _ TU Wien_files/jquery.ui.multiSelectList.css" rel="stylesheet" type="text/css" media="screen">
+<link href="./TISS - Startseite _ TU Wien_files/jquery.ui.tissAccordion.css" rel="stylesheet" type="text/css" media="screen">
+<link href="./TISS - Startseite _ TU Wien_files/statusMessage.css" rel="stylesheet" type="text/css" media="screen">
+<link href="./TISS - Startseite _ TU Wien_files/mobile.css" rel="stylesheet" type="text/css" media="screen" id="mobileCSS">
+
+<link rel="stylesheet" href="./TISS - Startseite _ TU Wien_files/application-8c826354e3a75371588fe5bb8644d390adc1ba99b4707e44695e1873f6490175.css" media="screen" data-turbo-track="reload">
+<link rel="stylesheet" href="./TISS - Startseite _ TU Wien_files/components-99da1d54848ba050581620fc988104cc1b6dfd16a1e6e9ee4ee07ad96f88da14.css" media="screen" data-turbo-track="reload">
+
+  <link rel="stylesheet" href="./TISS - Startseite _ TU Wien_files/zur_kenntnisnahme-8cda1ee8178216029c057492225a0f56e0edddd3b96ec4646c302845b9052dd7.css" media="screen,print" data-turbo-track="reload">
+
+<script src="./TISS - Startseite _ TU Wien_files/application_old-6ec0fe327781e371349552bc6885b5f6d966d92d2e8f6285c405ba842c16ffb2.js"></script>
+<script src="./TISS - Startseite _ TU Wien_files/application-c139ae8e06311906595329d5373e4ba667ced1e8cd181a95effe505fb81a1232.js"></script>
+
+<!-- Global content js -->
+<script type="text/javascript" src="./TISS - Startseite _ TU Wien_files/statusMessage.js"></script>
+<script type="text/javascript" src="./TISS - Startseite _ TU Wien_files/jquery.ui.tissAccordion.js"></script>
+
+    <script src="./TISS - Startseite _ TU Wien_files/zur_kenntnisnahme-564d72be3a1be60a170a0c690da1433b6df7dd42933d061af02d2a7a140572e6.js"></script>
+
+<script>
+//<![CDATA[
+
+  //I18n.defaultLocale = "de";
+  //I18n.locale = "de";
+  //I18n.fallbacks = true;
+
+//]]>
+</script>
+  <link rel="icon" sizes="32x32" href="https://tiss.tuwien.ac.at/static/3.0.0/global_tare/images/favicon/tiss-favicon.ico">
+<link rel="icon" type="image/svg+xml" href="https://tiss.tuwien.ac.at/static/3.0.0/global_tare/images/favicon/tiss-favicon.svg">
+<link rel="apple-touch-icon" href="https://tiss.tuwien.ac.at/static/3.0.0/global_tare/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="https://tiss.tuwien.ac.at/static/3.0.0/global_tare/images/favicon/manifest.webmanifest">
+
+
+  
+  <meta http-equiv="cache-control" content="no-cache">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta name="turbo-cache-control" content="no-cache">
+  <meta name="robots" content="noindex">
+  <link rel="search" type="application/opensearchdescription+xml" title="TISS Suche" href="https://tiss.tuwien.ac.at/addons/tiss_schnellsuche.xml">
+
+  <meta name="csrf-param" content="authenticity_token">
+<meta name="csrf-token" content="SC9l49v_GpqOpoWv84JnwGDsCM2MPQLCHhUbxP3r6Eu1D1e-bOml8watVQGFGY2NgtKFvKu6BbxUE62W-xB58w">
+  
+  <meta name="action-cable-url" content="/cable">
+</head>
+<!-- Supported values for class `skin--*`: education, research, organization -->
+<body data-turbo="false" class="tl-skin--organization organisation  de main" data-rtiss-controller="main" data-rtiss-action="index">
+<!-- Application wrapper for encapsulating the layout grid. Third-party libraries may append elements to the body element and interfere with the layout grid, e.g., TinyMCE -->
+<div id="app-root" class="tl-layout">
+
+  <nav class="tl-layout__skip-links tl-skip-links js-tl-skip-links" aria-label="Sprungmarken">
+    <a aria-keyshortcuts="1" href="https://tiss.tuwien.ac.at/#main" class="tl-skip-links__link">Zum Inhalt springen [Accesskey:
+      1]</a>
+    <a aria-keyshortcuts="2" href="https://tiss.tuwien.ac.at/#main-navigation" class="tl-media-desktop-only tl-skip-links__link">Zum Hauptmenü springen
+      [Accesskey: 2]</a>
+    <a aria-keyshortcuts="2" href="https://tiss.tuwien.ac.at/#main-navigation-mobile" class="tl-media-desktop-hidden tl-skip-links__link">Zum Hauptmenü springen
+      [Accesskey: 2]</a>
+    <a aria-keyshortcuts="3" href="https://tiss.tuwien.ac.at/#sidebar" class="tl-skip-links__link">Zum Seitenmenü springen
+      [Accesskey: 3]</a>
+    <a aria-keyshortcuts="4" href="https://tiss.tuwien.ac.at/#footer" class="tl-skip-links__link">Zum Footer springen [Accesskey:
+      4]</a>
+  </nav>
+
+  <header class="tl-layout__header tl-header">
+  <div class="tl-header__sidebar">
+    <button type="button" class="tl-sidebar-toggle js-tl-sidebar-toggle" aria-label="Seitenmenü ein-/ausblenden" aria-controls="sidebar" aria-expanded="true">
+      <span class="tl-sidebar-toggle__icon"></span>
+    </button>
+    <div class="tl-brand">
+      <a class="tl-brand__link" href="https://tiss.tuwien.ac.at/" aria-label="TISS Startseite">
+        <div class="tl-brand__icon"></div>
+      </a>
+    </div>
+  </div>
+
+  <div class="tl-header__content">
+    <nav id="main-navigation" class="tl-media-desktop-only tl-navigation" aria-label="Hauptnavigation">
+      
+  <a class="tl-navigation__item tl-navigation__item--education" href="https://tiss.tuwien.ac.at/curriculum/studyCodes.xhtml">
+    <div class="tl-navigation__icon"></div>
+    <div class="tl-navigation__label">Lehre</div>
+</a>  <a class="tl-navigation__item tl-navigation__item--research" href="https://tiss.tuwien.ac.at/fpl/">
+    <div class="tl-navigation__icon"></div>
+    <div class="tl-navigation__label">Forschung</div>
+</a>  <a class="tl-navigation__item tl-navigation__item--organization" aria-current="page" href="https://tiss.tuwien.ac.at/">
+    <div class="tl-navigation__icon"></div>
+    <div class="tl-navigation__label">Organisation</div>
+</a>
+    </nav>
+    <div class="tl-settings">
+      <select class="tl-language-switch" aria-label="Sprache auswählen" data-controller="locale" data-action="locale#switch">
+        <option value="de" selected="">DE</option>
+        <option value="en">EN</option>
+      </select>
+      <div class="tl-user-area">
+          <!-- desktop login menu -->
+            <a class="tl-media-mobile-hidden tl-btn tl-btn__primary js-test-user-area-login js-test-user-area-login-trigger" href="https://tiss.tuwien.ac.at/admin/authentifizierung">Login</a>
+          <a class="tl-media-mobile-hidden tl-btn tl-btn__secondary js-test-user-area-login js-test-user-area-login-trigger" href="https://tiss.tuwien.ac.at/admin/authentifizierung/gastaccount_login">Gast Login</a>
+          <!-- mobile login menu -->
+          <button popovertarget="user-area-login-mobile" type="button" class="tl-media-mobile-only tl-user-area__login-mobile js-test-user-area-login-trigger" aria-haspopup="menu" aria-label="Login">
+            <span class="tl-user-area__login-mobile-icon"></span>
+          </button>
+          <ul id="user-area-login-mobile" popover="" class="tl-user-area__list">
+            <li>
+                <a class="js-test-user-area-login" href="https://tiss.tuwien.ac.at/admin/authentifizierung">Login</a>
+            </li>
+            <li>
+              <a class="js-test-user-area-login" href="https://tiss.tuwien.ac.at/admin/authentifizierung/gastaccount_login">Gast Login</a>
+            </li>
+          </ul>
+         <!-- end: unless angemeldet? -->
+
+ <!-- end: if angemeldet? -->
+      </div>
+      <a class="tl-settings__logo" target="_blank" aria-label="TU Wien Hauptseite" href="https://www.tuwien.at/">
+        <div class="tl-settings__logo-icon"></div>
+</a>    </div>
+  </div>
+</header>
+
+  <aside id="sidebar" class="tl-layout__sidebar tl-sidebar">
+  <div class="tl-sidebar__content">
+    <nav id="main-navigation-mobile" class="tl-media-desktop-hidden tl-navigation" aria-label="Hauptnavigation">
+      
+  <a class="tl-navigation__item tl-navigation__item--education" href="https://tiss.tuwien.ac.at/curriculum/studyCodes.xhtml">
+    <div class="tl-navigation__icon"></div>
+    <div class="tl-navigation__label">Lehre</div>
+</a>  <a class="tl-navigation__item tl-navigation__item--research" href="https://tiss.tuwien.ac.at/fpl/">
+    <div class="tl-navigation__icon"></div>
+    <div class="tl-navigation__label">Forschung</div>
+</a>  <a class="tl-navigation__item tl-navigation__item--organization" aria-current="page" href="https://tiss.tuwien.ac.at/">
+    <div class="tl-navigation__icon"></div>
+    <div class="tl-navigation__label">Organisation</div>
+</a>
+    </nav>
+
+    <!-- TODO Needs clarification
+    <div class="sidebar__header">
+        <input type="text" placeholder="Search">
+    </div>
+    -->
+
+    <!--
+    Navigation menu:
+    * The menu structure is based on a simple menu-item API of properties: id, localized title, url and optional children list of menu-items
+    * A maximum of 3 levels is supported.
+    * Menu items are highlighted on click. This can be done manually by adding the class `menu__item--active` to the respective `menu__item`.
+    -->
+    <nav id="sidebar-menu" class="tl-sidebar__menu tl-menu tl-scroll-shadows" aria-label="Seitenmenü" data-controller="sidebar-menu" data-sidebar-menu-active-id-value="1262" data-action="turbo:before-render@document-&gt;sidebar-menu#persistScroll
+                      pagehide@window-&gt;sidebar-menu#persistScroll">
+      <button type="button" class="tl-menu-toggle js-tl-menu-toggle" aria-expanded="false">
+        <span class="tl-menu-toggle__label tl-menu-toggle__label--open">Alle Menüpunkte öffnen</span>
+        <span class="tl-menu-toggle__label tl-menu-toggle__label--close">Alle Menüpunkte schließen</span>
+        <span class="tl-menu-toggle__icon"></span>
+      </button>
+
+      <!-- Level 1 -->
+      <ul class="tl-menu__list">
+            <li id="menu-item-14" class="tl-menu__item">
+              <!-- if menu item has no children -->
+                <button type="button" class="tl-menu__toggle js-tl-menu-item-toggle" aria-expanded="false" aria-controls="menu-list-14">
+                  <span class="tl-menu__label">Adressbuch</span>
+                  <span class="tl-menu__icon"></span>
+                </button>
+                <!-- Level 2 -->
+                <ul id="menu-list-14" class="tl-menu__list">
+                    <li id="menu-item-85" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/adressbuch/adressbuch"><span class="tl-menu__label">Suche</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                    <li id="menu-item-86" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/adressbuch/adressbuch/fakultaeten"><span class="tl-menu__label">Fakultäten</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                    <li id="menu-item-2933" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/adressbuch/adressbuch/zentrale_bereiche"><span class="tl-menu__label">Zentrale Bereiche</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                    <li id="menu-item-2341" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/adressbuch/adressbuch/oberste_organe"><span class="tl-menu__label">Oberste Organe</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                    <li id="menu-item-2932" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/adressbuch/adressbuch/interessensvertretungen"><span class="tl-menu__label">Interessensvertretungen</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                    <li id="menu-item-3012" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/adressbuch/adressbuch/sonstige_einrichtungen"><span class="tl-menu__label">Sonstige Einrichtungen</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                    <li id="menu-item-2320" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/adressbuch/adressbuch/organigramm"><span class="tl-menu__label">Organigramm</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                </ul>
+            </li>
+            <li id="menu-item-2260" class="tl-menu__item">
+              <!-- if menu item has no children -->
+                <button type="button" class="tl-menu__toggle js-tl-menu-item-toggle" aria-expanded="true" aria-controls="menu-list-2260">
+                  <span class="tl-menu__label">Bibliothek</span>
+                  <span class="tl-menu__icon"></span>
+                </button>
+                <!-- Level 2 -->
+                <ul id="menu-list-2260" class="tl-menu__list">
+                    <li id="menu-item-3274" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/bibliothek/erstanmeldung"><span class="tl-menu__label">Erstanmeldung</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                </ul>
+            </li>
+            <li id="menu-item-1082" class="tl-menu__item">
+              <!-- if menu item has no children -->
+                <button type="button" class="tl-menu__toggle js-tl-menu-item-toggle" aria-expanded="false" aria-controls="menu-list-1082">
+                  <span class="tl-menu__label">Mitteilungsblätter</span>
+                  <span class="tl-menu__icon"></span>
+                </button>
+                <!-- Level 2 -->
+                <ul id="menu-list-1082" class="tl-menu__list">
+                    <li id="menu-item-4558" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/mbl/main?fuer=mb"><span class="tl-menu__label">Aktuelle Mitteilungsblätter</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                    <li id="menu-item-1088" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/mbl/main/suchen?fuer=mb"><span class="tl-menu__label">Suche</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                </ul>
+            </li>
+            <li id="menu-item-1180" class="tl-menu__item">
+              <!-- if menu item has no children -->
+                <a class="tl-menu__link" href="https://tiss.tuwien.ac.at/reservation/reservationRequest.xhtml"><span class="tl-menu__label">Raumanfrage</span></a>
+              <!-- if menu item has children -->
+            </li>
+            <li id="menu-item-1460" class="tl-menu__item">
+              <!-- if menu item has no children -->
+                <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/statistik/statistik_info"><span class="tl-menu__label">Statistiken</span></a>
+              <!-- if menu item has children -->
+            </li>
+            <li id="menu-item-1118" class="tl-menu__item">
+              <!-- if menu item has no children -->
+                <button type="button" class="tl-menu__toggle js-tl-menu-item-toggle" aria-expanded="false" aria-controls="menu-list-1118">
+                  <span class="tl-menu__label">Über TISS</span>
+                  <span class="tl-menu__icon"></span>
+                </button>
+                <!-- Level 2 -->
+                <ul id="menu-list-1118" class="tl-menu__list">
+                    <li id="menu-item-4562" class="tl-menu__item">
+                      <a class="tl-menu__link" href="https://www.it.tuwien.ac.at/"><span class="tl-menu__label">Über TISS</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                    <li id="menu-item-2992" class="tl-menu__item">
+                      <a class="tl-menu__link" data-turbo-frame="app-content" href="https://tiss.tuwien.ac.at/ueber_tiss/impressum"><span class="tl-menu__label">Impressum</span></a>
+                      <!-- Level 3 -->
+                    </li>
+                </ul>
+            </li>
+      </ul>
+
+      <form data-turbo="false" action="https://tiss.tuwien.ac.at/design_toggle" accept-charset="UTF-8" method="post"><input type="hidden" name="authenticity_token" value="SC9l49v_GpqOpoWv84JnwGDsCM2MPQLCHhUbxP3r6Eu1D1e-bOml8watVQGFGY2NgtKFvKu6BbxUE62W-xB58w">
+  <input value="/" type="hidden" name="return_to" id="return_to">
+
+  <div class="tl-sidebar__design-toggle">
+    <div class="tl-btn__segmented js-tl-btn-segmented">
+        <button name="layout" type="submit" value="redesign" class="tl-btn tl-btn__segmented--active" aria-current="true">Neues Design</button>
+        <button name="layout" type="submit" value="classic" class="tl-btn">Altes Design</button>
+    </div>
+  </div>
+</form>
+    </nav>
+  </div>
+</aside>
+
+
+  <main id="main" class="tl-layout__content tl-content">
+    <div id="content">
+      <turbo-frame data-turbo-action="advance" id="app-content">
+          <tiss-system-message><turbo-frame id="tiss-system-message" src="https://tiss.tuwien.ac.at/tools/system_nachricht/aktuell?lang=de" complete="">
+    
+</turbo-frame></tiss-system-message>
+          <h1>TISS - TU Wien Informations-Systeme &amp; Services</h1>
+          <div id="subHeader">
+            <br>
+          </div>
+        <ul id="globalMessagesPanel">
+</ul>
+
+        
+
+<div class="landingPageCards">
+
+  <div>
+    <h2>Allgemeines</h2>
+    <ul class="bulletList">
+      <li><a target="_blank" href="https://www.tuwien.ac.at/" class="external">Website der TU Wien</a></li>
+      <li><a href="https://tiss.tuwien.ac.at/mbl/main">Mitteilungsblätter − Informationen der Universitätsleitung</a></li>
+        <li><a class="external" href="https://tiss.tuwien.ac.at/admin/authentifizierung/gastaccount_login">Login oder Registrierung für Guest-Accounts (ohne TUaccount)</a>
+        </li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>Studieninteressierte</h2>
+    <ul class="bulletList">
+      <li><a target="_blank" href="https://www.tuwien.at/studium/studienangebot" class="external">Informationen zum Studienbeginn</a></li>
+      <li><a href="https://tiss.tuwien.ac.at/aufnahme/aufnahmeverfahren">Vorregistrierung</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>Studierende</h2>
+    <ul class="bulletList">
+      <li><a target="_blank" href="https://tiss.tuwien.ac.at/hilfe/zu/tiss/faq">FAQ für Studierende</a></li>
+      <li><a href="https://tiss.tuwien.ac.at/education/favorites.xhtml">Favoriten im <abbr title="Lehrveranstaltungen">LVA</abbr>-Cockpit</a></li>
+      <li><a href="https://tiss.tuwien.ac.at/student/self_service">Student Self Service</a></li>
+      <li><a target="_blank" href="https://tuwel.tuwien.ac.at/" class="external">TUWEL − TU Wien E-Learning</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>Forschung</h2>
+    <ul class="bulletList">
+      <li><a href="https://tiss.tuwien.ac.at/fpl">Forschungsportal</a></li>
+      <li><a target="_blank" href="https://repositum.tuwien.at/" class="external">reposiTUm</a></li>
+    </ul>
+  </div>
+
+</div>
+
+</turbo-frame>    </div>
+  </main>
+
+  <footer id="footer" class="tl-layout__footer tl-footer">
+  <section aria-labelledby="footer-support-heading" class="tl-footer__support">
+    <h2 id="footer-support-heading" class="tl-footer__legend">TISS Support</h2>
+    <dl class="tl-footer__list">
+      <div class="tl-footer__item">
+        <dt class="tl-footer__label">Hilfe</dt>
+        <dd class="tl-footer__text">
+          <a target="_blank" href="https://tiss.tuwien.ac.at/hilfe">tiss.tuwien.ac.at/hilfe</a>
+        </dd>
+      </div>
+      <div class="tl-footer__item">
+        <dt class="tl-footer__label">E-Mail</dt>
+        <dd class="tl-footer__text">
+          <a href="mailto:inside@tiss.tuwien.ac.at">inside@tiss.tuwien.ac.at</a>
+        </dd>
+      </div>
+      <div class="tl-footer__item">
+        <dt class="tl-footer__label">Telefon</dt>
+        <dd class="tl-footer__text">
+          <a href="tel:+0115880142009">01-58801-42009</a>
+        </dd>
+      </div>
+      <div class="tl-footer__item">
+        <dt class="tl-footer__label">Erreichbarkeit</dt>
+        <dd class="tl-footer__text">Montag bis Freitag von 08:00 bis 16:00 Uhr</dd>
+      </div>
+    </dl>
+  </section>
+
+  <div class="tl-footer__content">
+    <div class="tl-footer__copyright">
+      <span>© TU Wien</span>
+    </div>
+    <nav class="tl-footer__links" aria-label="Fußzeile Links">
+      <!-- TODO needs clarification
+      <a href="#">i18n("footer.sitemap")</a>
+      -->
+      <a href="https://tiss.tuwien.ac.at/ueber_tiss/impressum">Impressum</a>
+      <a href="https://tiss.tuwien.ac.at/ueber_tiss/barrierefreiheit">Barrierefreiheitserklärung</a>
+      <a href="https://tiss.tuwien.ac.at/ueber_tiss/datenschutz">Datenschutzerklärung</a>
+
+      <!-- ONLY FOR DEV SYSTEMS -->
+      <!-- -->
+    </nav>
+  </div>
+  <!-- ONLY FOR DEV AND STAGING SYSTEMS -->
+</footer>
+
+</div>
+
+<!-- Global JavaScript -->
+<script type="text/javascript" src="./TISS - Startseite _ TU Wien_files/frame.js"></script>
+
+<!-- Used for design-toggle -->
+<script type="text/javascript" src="./TISS - Startseite _ TU Wien_files/button-select.js"></script>
+
+<!-- ONLY FOR DEV SYSTEMS -->
+
+<script type="text/javascript">
+    
+</script>
+
+
+
+</body></html>

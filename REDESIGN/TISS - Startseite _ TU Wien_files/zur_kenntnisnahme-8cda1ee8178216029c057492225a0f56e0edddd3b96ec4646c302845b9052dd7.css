@@ -1,0 +1,58 @@
+.zurKenntnisnahmeMeldung {
+  display: flex;
+  /*align-items: center;*/
+  justify-content: flex-end;
+  align-items: stretch;
+  flex-wrap: wrap;
+
+  label {
+    font-size: 10px;
+  }
+}
+
+.nicht-mehr-anzeigen-checkbox {
+  position: relative;
+  top: 3px;
+  left: 5px;
+}
+
+.zurKenntnisnahmeMeldung > div {
+  flex-grow: 1;
+
+  h3 {
+    margin-top: 0px !important;
+    margin-bottom: 5px;
+  }
+
+  h4 {
+    margin-bottom: 5px;
+  }
+}
+
+.zurKenntnisnahmeMeldung > .zurKenntnisnahmeMeldungSteuerung {
+  flex-grow: 0;
+  width: 180px;
+  text-align: right;
+  align-self: flex-end;
+}
+
+.zurKenntnisnahmeMeldungCheckbox {
+  margin-bottom: 10px;
+}
+
+.meldungSchliessenButtonContainer {
+  font-size: 20px;
+  text-align: right;
+  color: #c1d5df !important;
+  float: right;
+  cursor: pointer;
+
+  > a {
+    opacity: 0.6;
+
+    &:hover {
+      opacity: 1;
+      text-decoration: none !important;
+    }
+  }
+}

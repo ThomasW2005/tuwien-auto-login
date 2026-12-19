@@ -2,12 +2,12 @@ const {test} = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-function fixture(url, {loggedIn = false, loading = false, link, response = {ok: true}, fail = false} = {}) {
+function fixture(url, {loggedIn = false, loading = false, link, userLinks = [], response = {ok: true}, fail = false} = {}) {
   let now = 0, requests = [];
   const ctx = vm.createContext({URL, AbortController, WeakSet,
     Date: {now: () => now}, location: {href: url},
     document: {body: null, querySelector: selector => selector === '.loading' ? loading : selector === 'a.toolLogin' ? link : loggedIn,
-      querySelectorAll: () => link ? [link] : []},
+      querySelectorAll: selector => selector === 'a.js-test-user-area-login[href]' ? userLinks : link ? [link] : []},
     setTimeout: () => 1, clearTimeout() {},
     async fetch(url, options) { requests.push({url, options}); if (fail) throw Error('offline'); return response; }
   });
@@ -50,4 +50,21 @@ test('TISS loading pages wait; service login links are clicked only once and mus
   }
   const f = fixture('https://tiss.tuwien.ac.at/', {loading: true});
   assert.equal(await f.step(), true);
+});
+test('TISS redesign clicks only the visible standard login once', async () => {
+  const url = 'https://tiss.tuwien.ac.at/';
+  const clicks = [];
+  function anchor(name, path, visible = true) {
+    const {href, pathname} = new URL(path, url);
+    return {href, pathname, getClientRects: () => visible ? [{}] : [], click: () => clicks.push(name)};
+  }
+  const userLinks = [
+    anchor('guest', '/admin/authentifizierung/gastaccount_login'),
+    anchor('hidden', '/admin/authentifizierung', false),
+    anchor('login', '/admin/authentifizierung')
+  ];
+  const f = fixture(url, {userLinks});
+  await f.step();
+  await f.step();
+  assert.deepEqual(clicks, ['login']);
 });

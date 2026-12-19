@@ -21,7 +21,12 @@ globalThis.TUServices = (() => {
     const url = new URL(location.href);
     if (url.hostname === 'tiss.tuwien.ac.at' && document.querySelector('.loading')) return true;
     let link;
-    if (url.hostname === 'tiss.tuwien.ac.at') link = document.querySelector('a.toolLogin');
+    if (url.hostname === 'tiss.tuwien.ac.at') {
+      // The redesign shares the login class with guest and mobile links.
+      link = document.querySelector('a.toolLogin') ||
+        Array.from(document.querySelectorAll('a.js-test-user-area-login[href]'))
+          .find(a => a.pathname === '/admin/authentifizierung' && a.getClientRects().length);
+    }
     if (url.hostname === 'tuwel.tuwien.ac.at' && url.pathname === '/login/index.php') {
       link = Array.from(document.querySelectorAll('a[href]')).find(a => a.textContent.trim() === 'TU Wien Login');
     }
